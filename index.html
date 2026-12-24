@@ -1405,6 +1405,157 @@ html[data-theme="light"] .device-note b{color:#14665a}
   html[data-theme="light"] .hero{background:#fff;color:#000}
   .search-toggle,.theme-toggle,.cmd-dialog{display:none!important}
 }
+
+/* ============ Apple 8% shadow (saved UI §17, 25 Dec 2026) ============
+   One clean shadow replaces the heavier pond/coloured shadows where
+   depth is relevant: cards, buttons and pills, contact cards, the
+   HealthTalk catalogue box and its links, and the idea carousel
+   cards and controls. Base 2px 4px 12px rgba(0,0,0,.08); hover and
+   tap deepen to 2px 4px 16px rgba(0,0,0,.16) with scale(1.01) on
+   hover and on tap/press, .3s ease throughout. The press scale
+   supersedes the older jelly squash while held (see tap rule
+   below); the release spring now starts from scale(1.01) too.
+   In dark mode a black shadow barely reads, so the same shadow is
+   paired with a subtle mint border and a soft glow. */
+:root{
+  --apple-shadow:2px 4px 12px rgba(0,0,0,.08);
+  --apple-shadow-hover:2px 4px 16px rgba(0,0,0,.16);
+  --shadow:var(--apple-shadow);
+  --shadow-deep:var(--apple-shadow-hover);
+  --pond-shadow:var(--apple-shadow);
+}
+html[data-theme="dark"]{
+  --apple-shadow:2px 4px 12px rgba(0,0,0,.08),0 0 0 1px rgba(168,230,214,.20),0 8px 24px -10px rgba(111,232,195,.20);
+  --apple-shadow-hover:2px 4px 16px rgba(0,0,0,.16),0 0 0 1px rgba(168,230,214,.34),0 10px 28px -10px rgba(111,232,195,.30);
+  --shadow:var(--apple-shadow);
+  --shadow-deep:var(--apple-shadow-hover);
+  --pond-shadow:var(--apple-shadow);
+}
+/* cards: journey, extras (incl. catalogue), contact, demos, carousel,
+   hero stats + profile frame, search dialog, toast */
+.col,.extra,.contact-card,.demo-panel,.idea .demo-panel,
+.journey-strip,.journey-panel,.idea,.idea.is-active,.idea-controls,
+.ht-scroll,.stats,.photo,.cmd-dialog,.toast,
+html[data-theme="light"] .photo,html[data-theme="light"] .stats{
+  box-shadow:var(--apple-shadow);
+  transition:box-shadow .3s ease,transform .3s ease,border-color .3s ease,border-radius .3s ease,opacity .3s ease;
+}
+/* buttons and pills: hero toggles, nav, journey tabs, game/health/demo
+   links, catalogue search/chips/links, carousel arrows, demo controls */
+nav.cats a,.tool-btn,.nav-toggle,.open-count,.lang,.sound-toggle,
+.search-toggle,.theme-toggle,.tools li,.games a,.games span,
+.health-links a,.demo-link,.journey-tab[aria-selected="true"],
+.ht-search,.ht-chip,.ht-link,.ht-no,.ht-len,.idea-arrow,.acc-chev,
+.back-top,.demo-panel .btn,.demo-panel .chip,.demo-panel .day,
+.demo-panel .check,.demo-panel .grad,.cmd-close,.skip-link,
+html[data-theme="light"] .lang,html[data-theme="light"] .sound-toggle,
+html[data-theme="light"] .search-toggle,html[data-theme="light"] .theme-toggle,
+html[data-theme="dark"] nav.cats a,html[data-theme="dark"] .tool-btn,
+html[data-theme="dark"] .open-count,
+html[data-theme="dark"] .journey-tab[aria-selected="true"],
+html[data-theme="dark"] .back-top{
+  box-shadow:var(--apple-shadow);
+  transition:box-shadow .3s ease,transform .3s ease,border-color .3s ease,background-color .3s ease,color .3s ease,opacity .3s ease;
+}
+/* dark mode: subtle border carries the edge the black shadow cannot */
+html[data-theme="dark"] .col,html[data-theme="dark"] .extra,
+html[data-theme="dark"] .contact-card,html[data-theme="dark"] .demo-panel,
+html[data-theme="dark"] .journey-strip,html[data-theme="dark"] .journey-panel,
+html[data-theme="dark"] .idea,html[data-theme="dark"] .idea-controls,
+html[data-theme="dark"] .ht-scroll,html[data-theme="dark"] .cmd-dialog{
+  border-color:rgba(168,230,214,.28);
+}
+/* hover: deeper shadow + scale(1.01) */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .col:hover,.extra:hover,.contact-card:hover,.idea.is-active:hover,
+  nav.cats a:hover,.tool-btn:hover,.nav-toggle:hover,.sound-toggle:hover,
+  .search-toggle:hover,.theme-toggle:hover,.games a:hover,
+  .health-links a:hover,.demo-link:hover,.journey-tab:hover,
+  .ht-chip:hover,a.ht-link:hover,.idea-arrow:hover,.back-top.show:hover,
+  .demo-panel .btn:hover,.demo-panel .chip:hover,.cmd-close:hover{
+    box-shadow:var(--apple-shadow-hover);transform:scale(1.01);
+  }
+}
+/* tap / press: shadow deepens to 2px 4px 16px rgba(0,0,0,.16)
+   (plus the dark-mode glow in the variable, and the soft inset
+   dent buttons already had) and the element scales to 1.01, .3s
+   ease — cards, buttons and pills, catalogue chips/links, contact
+   cards and carousel card/controls alike. The catalogue scroll
+   box and search field are left out: scaling either while
+   scrolling or typing would fight the reader.
+   Jelly reconciliation: the older press squash
+   (scale(1.02,.94) / scale(1.004,.986), .08s) no longer applies
+   while held — this rule is later and, via :is() taking the
+   specificity of its strongest argument (.demo-panel .btn), at
+   least as specific as the jelly and dent rules above, so the
+   press settles at scale(1.01), never squashed below 1. The
+   release wobble keyframes are redefined below to spring from
+   scale(1.01) instead of the old squash. */
+.lang button,.sub-btn,.idea-btn,.blog-list a,.linkline a,
+.idea-dot,.cmd-item{
+  transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease,background-color .3s ease,color .3s ease,opacity .3s ease;
+}
+:is(.col,.extra,.contact-card,.idea.is-active,
+    nav.cats a,.tool-btn,.nav-toggle,.lang button,.sound-toggle,
+    .search-toggle,.theme-toggle,.sub-btn,.idea-btn,.blog-list a,
+    .linkline a,.games a,.health-links a,.demo-link,.journey-tab,
+    .ht-chip,a.ht-link,.idea-arrow,.idea-dot,.back-top,.skip-link,
+    .demo-panel .btn,.demo-panel .chip,.demo-panel .day,
+    .demo-panel .check,.demo-panel .grad,.cmd-close,.cmd-item):active{
+  box-shadow:var(--apple-shadow-hover);
+  transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease,background-color .3s ease,color .3s ease,opacity .3s ease;
+}
+/* buttons and pills keep their soft inset dent over the shadow */
+:is(nav.cats a,.tool-btn,.nav-toggle,.lang button,.sound-toggle,
+    .search-toggle,.theme-toggle,.games a,.health-links a,.demo-link,
+    .journey-tab,.ht-chip,a.ht-link,.idea-arrow,.idea-dot,.back-top,
+    .demo-panel .btn,.demo-panel .chip,.cmd-close):active{
+  box-shadow:var(--apple-shadow-hover),inset 0 3px 10px rgb(23 74 84/.18),inset 0 -2px 6px rgb(255 255 255/.30);
+}
+@media (prefers-reduced-motion:no-preference){
+  :is(.col,.extra,.contact-card,.idea.is-active,
+      nav.cats a,.tool-btn,.nav-toggle,.lang button,.sound-toggle,
+      .search-toggle,.theme-toggle,.sub-btn,.idea-btn,.blog-list a,
+      .linkline a,.games a,.health-links a,.demo-link,.journey-tab,
+      .ht-chip,a.ht-link,.idea-arrow,.idea-dot,.back-top,.skip-link,
+      .demo-panel .btn,.demo-panel .chip,.demo-panel .day,
+      .demo-panel .check,.demo-panel .grad,.cmd-close,.cmd-item):active{
+    animation:none;transform:scale(1.01);
+  }
+  /* release spring, re-based on the press scale: 1.01 -> settle */
+  @keyframes jelly-wobble{
+    0%{transform:scale(1.01)}
+    35%{transform:scale(.998)}
+    65%{transform:scale(1.004)}
+    100%{transform:scale(1)}
+  }
+  @keyframes jelly-wobble-soft{
+    0%{transform:scale(1.01)}
+    40%{transform:scale(.999)}
+    70%{transform:scale(1.002)}
+    100%{transform:scale(1)}
+  }
+}
+/* keyboard focus keeps its ring, now over the Apple shadow */
+nav.cats a:focus-visible,.tool-btn:focus-visible,.nav-toggle:focus-visible,
+.sound-toggle:focus-visible,.search-toggle:focus-visible,.theme-toggle:focus-visible,
+.games a:focus-visible,.health-links a:focus-visible,.demo-link:focus-visible,
+.journey-tab:focus-visible,.ht-chip:focus-visible,a.ht-link:focus-visible,
+.idea-arrow:focus-visible,.back-top:focus-visible,.contact-card:focus-visible,
+.demo-panel .btn:focus-visible,.demo-panel .chip:focus-visible,.cmd-close:focus-visible{
+  box-shadow:0 0 0 6px var(--jade-soft),var(--apple-shadow-hover);
+}
+@media print{
+  .col,.extra,.contact-card,.demo-panel,.journey-strip,.journey-panel,
+  .idea,.idea-controls,.ht-scroll,.stats,.photo,.toast{box-shadow:none}
+}
+@media (forced-colors:active){
+  .col,.extra,.contact-card,.demo-panel,.journey-strip,.journey-panel,
+  .idea,.idea-controls,.ht-scroll,.stats,.photo,.toast,
+  nav.cats a,.tool-btn,.ht-chip,.ht-link,.idea-arrow{box-shadow:none}
+  nav.cats a:focus-visible,.tool-btn:focus-visible,.contact-card:focus-visible{
+    box-shadow:none;outline:3px solid Highlight}
+}
 </style>
 </head>
 <body>

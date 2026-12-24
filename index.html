@@ -1556,6 +1556,68 @@ nav.cats a:focus-visible,.tool-btn:focus-visible,.nav-toggle:focus-visible,
   nav.cats a:focus-visible,.tool-btn:focus-visible,.contact-card:focus-visible{
     box-shadow:none;outline:3px solid Highlight}
 }
+
+/* ============ Apple squircle corners (saved UI §18, 25 Dec 2026) ============
+   Every UI corner uses one uniform squircle system: smooth continuous
+   (G²) corners replace the asymmetric blob radii across cards, the
+   profile frame, hero stats, journey strip/tabs, catalogue, carousel
+   cards/controls, search dialog, and rectangular buttons/fields/rows.
+   border-radius is the fallback everywhere; corner-shape:squircle
+   upgrades it where supported, so browsers without corner-shape keep
+   the same uniform rounded corners. The only exceptions are true
+   pills/capsules (nav/lang/tool pills, chips, links, toast) and true
+   circles (chevrons, arrows, number badges, back-to-top), as in
+   Apple's own UI — a squircle needs a corner to smooth. The pond
+   blobs behind the hero are artwork, not UI corners, and stay as-is.
+   One nested radius scale, inner = outer − inset where surfaces nest
+   flush (profile 36 − 8 padding − 1 border = 27; journey strip
+   26 − 7 padding = 19 tab), stepping down 28 card → 20 panel →
+   18 inner box → 16 field/stage → 14 control → 12 small.
+   Shadow, koi, counts and languages are untouched. */
+:root{
+  --sq-card:28px; --sq-strip:26px; --sq-tab:19px;
+  --sq-panel:20px; --sq-inner:18px; --sq-field:16px;
+  --sq-control:14px; --sq-small:12px;
+  --sq-photo:36px; --sq-photo-in:27px; --sq-tiny:8px; --sq-check:6px;
+  --r-out:var(--sq-card); --r-in:var(--sq-inner);
+}
+/* large cards + profile + stats + catalogue + carousel */
+.col,.extra,.contact-card,.journey-panel,.stats,.idea,.cmd-dialog,
+.idea-controls{border-radius:var(--sq-card);corner-shape:squircle}
+.cmd-dialog{overflow:hidden}
+.photo{border-radius:var(--sq-photo);corner-shape:squircle}
+.photo img{border-radius:var(--sq-photo-in);corner-shape:squircle}
+.contact-card::before{border-radius:inherit;corner-shape:inherit}
+/* nested panels step down from their card */
+.demo-panel{border-radius:var(--sq-panel);corner-shape:squircle}
+.demo-panel .stage,.demo-note,.ht-search{
+  border-radius:var(--sq-field);corner-shape:squircle}
+.ht-scroll{border-radius:var(--sq-inner);corner-shape:squircle}
+/* segmented strip: tab = strip − padding, concentric */
+.journey-strip{border-radius:var(--sq-strip);corner-shape:squircle}
+.journey-tab{border-radius:var(--sq-tab);corner-shape:squircle}
+/* rectangular buttons, fields and rows */
+.sub-btn,.idea-btn,.cmd-item,.ht-row.cmd-flash,.blog-list a,
+.demo-panel .btn,.demo-panel select,.demo-panel input[type=text],
+.demo-panel textarea,.demo-panel .check,.demo-panel .list li,
+.demo-panel .answer,.demo-panel .grad,.demo-panel .sw{
+  border-radius:var(--sq-control);corner-shape:squircle}
+.demo-panel .day{border-radius:var(--sq-small);corner-shape:squircle}
+.demo-panel .check::before{border-radius:var(--sq-check);corner-shape:squircle}
+.search-toggle kbd{border-radius:var(--sq-tiny);corner-shape:squircle}
+:focus-visible{corner-shape:squircle}
+/* hover no longer morphs card corners into the old blob flip */
+@media (hover:hover) and (pointer:fine){
+  .extra:hover,.contact-card:hover{border-radius:var(--sq-card);corner-shape:squircle}
+}
+/* phone: same scale, one step tighter, nesting kept concentric */
+@media (max-width:640px){
+  :root{
+    --sq-card:24px; --sq-strip:24px; --sq-tab:17px;
+    --sq-panel:18px; --sq-inner:16px; --sq-field:14px;
+    --sq-photo:32px; --sq-photo-in:23px;
+  }
+}
 </style>
 </head>
 <body>

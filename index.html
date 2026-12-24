@@ -489,6 +489,10 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:30px 0 44px;text
 footer .health-links{justify-content:center;margin:16px 0 4px}
 footer .health-links a{font-size:.86rem;padding:10px 18px;min-height:48px}
 footer .sig{font-family:"Newsreader","Noto Sans Myanmar","Noto Serif TC",serif;font-style:italic;color:var(--muted);font-size:.98rem;margin:0}
+footer .ver-line{color:var(--muted);font-size:.84rem;font-weight:600;letter-spacing:.02em;margin:14px 0 0;white-space:nowrap}
+footer .ai-line{color:var(--muted);font-size:.88rem;line-height:1.6;margin:6px auto 0;max-width:38em;text-wrap:balance}
+body.lang-my footer .ai-line{line-height:1.9}
+body.lang-zh footer .ai-line{line-height:1.8}
 footer .note{color:var(--muted);font-size:.88rem;margin:10px auto 0;max-width:38em}
 
 /* ---------- responsive ---------- */
@@ -1672,9 +1676,9 @@ nav.cats a:focus-visible,.tool-btn:focus-visible,.nav-toggle:focus-visible,
         <span><span class="en">combined assist cases</span><span class="my">စုစုပေါင်း assist လူနာများ</span><span class="zh">合計協助病例</span><span class="stat-sub"><span class="en">Since 2022 at Pun Hlaing · EMR &amp; logbook recorded</span><span class="my">၂၀၂၂ မှစ၍ Pun Hlaing · EMR နှင့် logbook မှတ်တမ်းရှိ</span><span class="zh">自 2022 年起於 Pun Hlaing · EMR 與 logbook 已記錄</span></span></span>
       </div>
       <div class="stat"><b><span class="count-num" data-count="106" style="min-width:3ch" aria-hidden="true">106</span></b><span><span class="en">HealthTalk videos across <span class="count-num" data-count="67" style="min-width:2ch">67</span> topics</span><span class="my">ခေါင်းစဉ် <span class="count-num" data-count="67" style="min-width:2ch">၆၇</span> ခုအတွက် HealthTalk video များ</span><span class="zh"><span class="count-num" data-count="67" style="min-width:2ch">67</span> 個主題的 HealthTalk 影片</span></span></div>
-      <div class="stat"><b><span class="count-num" data-count="6" style="min-width:1ch" aria-hidden="true">6</span></b><span><span class="en">games built with zero coding</span><span class="my">code မရေးဘဲ တည်ဆောက်ထားတဲ့ ဂိမ်း</span><span class="zh">款零編程打造的遊戲</span></span></div>
-      <div class="stat"><b><span class="count-num" data-count="29" style="min-width:2ch" aria-hidden="true">29</span></b><span><span class="en">Gemini skills, each with its own job</span><span class="my">တစ်ခုချင်းစီ တာဝန်သီးခြားရှိတဲ့ Gemini skill များ</span><span class="zh">個各司其職的 Gemini 技能</span></span></div>
-      <div class="stat"><b><span class="count-num" data-count="11" style="min-width:2ch" aria-hidden="true">11</span><em aria-hidden="true">+</em></b><span><span class="en">personal dashboards in daily use</span><span class="my">နေ့စဉ်သုံးနေတဲ့ ကိုယ်ပိုင် dashboard များ</span><span class="zh">個每日使用的個人儀表板</span></span></div>
+      <div class="stat"><b><span class="count-num" data-count="6" style="min-width:1ch" aria-hidden="true">6</span></b><span><span class="en">Games built with Zero coding experience</span><span class="my">code မရေးဘဲ တည်ဆောက်ထားတဲ့ ဂိမ်း</span><span class="zh">款零編程打造的遊戲</span></span></div>
+      <div class="stat"><b><span class="count-num" data-count="29" style="min-width:2ch" aria-hidden="true">29</span></b><span><span class="en">Highly-customized pstack-grade Gemini skills in use</span><span class="my">အထူးပြင်ဆင်ထားတဲ့ pstack-grade Gemini skill များ အသုံးပြုနေဆဲ</span><span class="zh">個高度客製化、pstack 級別的 Gemini 技能使用中</span></span></div>
+      <div class="stat"><b><span class="count-num" data-count="11" style="min-width:2ch" aria-hidden="true">11</span><em aria-hidden="true">+</em></b><span><span class="en">Personal dashboards in daily use</span><span class="my">နေ့စဉ်သုံးနေတဲ့ ကိုယ်ပိုင် dashboard များ</span><span class="zh">個每日使用的個人儀表板</span></span></div>
     </div>
 
     <div class="tools-pair">
@@ -1688,6 +1692,7 @@ nav.cats a:focus-visible,.tool-btn:focus-visible,.nav-toggle:focus-visible,
         <li>GitHub</li>
         <li>itch.io</li>
         <li>Gamma</li>
+        <li>HeyGen</li>
       </ul>
     </div>
 
@@ -2445,7 +2450,9 @@ nav.cats a:focus-visible,.tool-btn:focus-visible,.nav-toggle:focus-visible,
 
 <footer>
   <div class="wrap">
-    <p class="sig"><span class="en">Dr. Phone Pwint Han</span><span class="my">ဒေါက်တာ ဘုန်းပွင့်ဟန်</span><span class="zh">吳家福（吳醫師）</span> · HealthTalk by Dr. Phone · <span class="en">15 Dec 2026</span><span class="my">၂၀၂၆ ဒီဇင်ဘာ ၁၅</span><span class="zh">2026 年 12 月 15 日</span></p>
+    <p class="sig"><span class="en">Dr. Phone Pwint Han</span><span class="my">ဒေါက်တာ ဘုန်းပွင့်ဟန်</span><span class="zh">吳家福（吳醫師）</span> · HealthTalk by Dr. Phone</p>
+    <p class="ver-line">Version 47 · Updated 25 Dec 2026</p>
+    <p class="ai-line"><span class="en">Built with AI, specified by me — structure, UI, colours, sound, shapes and effects.</span><span class="my">AI နဲ့ ဆောက်ထားတာဖြစ်ပြီး ဖွဲ့စည်းပုံ၊ UI၊ အရောင်၊ အသံ၊ ပုံသဏ္ဍာန်နဲ့ effect တွေကိုတော့ ကျွန်တော် ကိုယ်တိုင် သတ်မှတ်ထားတာပါ။</span><span class="zh">以 AI 建置，由我親自指定——結構、UI、色彩、聲音、形狀與效果。</span></p>
     <div class="health-links"><a href="https://www.tiktok.com/@healthtalk_by_dr.phone" target="_blank" rel="noopener"><span class="en">HealthTalk by Dr. Phone on TikTok</span><span class="my">HealthTalk by Dr. Phone — TikTok မှာ</span><span class="zh">HealthTalk by Dr. Phone — TikTok</span></a><a href="https://www.facebook.com/share/1E94iQMRmm/" target="_blank" rel="noopener"><span class="en">HealthTalk by Dr. Phone on Facebook</span><span class="my">HealthTalk by Dr. Phone — Facebook မှာ</span><span class="zh">HealthTalk by Dr. Phone — Facebook</span></a></div>
   </div>
 </footer>
